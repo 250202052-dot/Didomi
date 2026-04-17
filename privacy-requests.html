@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HDBank - Phiếu yêu cầu quyền chủ thể dữ liệu</title>
+  <meta name="description" content="Phiếu yêu cầu thực hiện quyền chủ thể dữ liệu.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+  <div class="bg-shape bg-shape-one"></div>
+  <div class="bg-shape bg-shape-two"></div>
+
+  <main class="shell">
+    <section class="dsar-card">
+      <header class="dsar-header">
+        <span class="dsar-brand">HDBank</span>
+        <h1>Phiếu yêu cầu thực hiện quyền chủ thể dữ liệu</h1>
+      </header>
+
+      <form class="dsar-form" id="dsar-form">
+        <div class="dsar-field">
+          <label for="dsar-name">Họ và Tên <span class="dsar-required">(*)</span></label>
+          <input id="dsar-name" type="text" placeholder="Nguyễn Văn A" required>
+        </div>
+
+        <div class="dsar-field">
+          <label for="dsar-phone">Số điện thoại <span class="dsar-required">(*)</span></label>
+          <input id="dsar-phone" type="tel" placeholder="09xx xxx xxx" required>
+        </div>
+
+        <div class="dsar-field">
+          <label for="request-email">Email (optional)</label>
+          <input id="request-email" type="email" placeholder="email@domain.com">
+        </div>
+
+        <div class="dsar-field">
+          <p class="dsar-label">Yêu cầu thực hiện (mục này có checklist để chọn) <span class="dsar-required">(*)</span></p>
+          <div class="dsar-checkbox-grid" role="group" aria-label="Yêu cầu thực hiện">
+            <label><input type="checkbox" name="dsar-rights" value="withdraw_consent"> rút lại sự đồng ý</label>
+            <label><input type="checkbox" name="dsar-rights" value="erase"> xóa/hủy/khử nhận dạng dữ liệu</label>
+            <label><input type="checkbox" name="dsar-rights" value="restrict"> hạn chế xử lý dữ liệu</label>
+            <label><input type="checkbox" name="dsar-rights" value="object"> từ chối xử lý dữ liệu</label>
+            <label><input type="checkbox" name="dsar-rights" value="access"> truy cập dữ liệu</label>
+            <label><input type="checkbox" name="dsar-rights" value="rectify"> chỉnh sửa dữ liệu</label>
+            <label><input type="checkbox" name="dsar-rights" value="portability"> cung cấp dữ liệu</label>
+            <label><input type="checkbox" name="dsar-rights" value="transfer"> chuyển giao dữ liệu</label>
+            <label><input type="checkbox" name="dsar-rights" value="complaint"> khiếu nại</label>
+            <label><input type="checkbox" name="dsar-rights" value="compensation"> bồi thường thiệt hại</label>
+          </div>
+        </div>
+
+        <div class="dsar-field">
+          <label for="dsar-details">Mô tả chi tiết yêu cầu <span class="dsar-required">(*)</span></label>
+          <textarea id="dsar-details" rows="5" placeholder="Nội dung yêu cầu..."></textarea>
+        </div>
+
+        <div class="dsar-field">
+          <label for="dsar-file">Tài liệu minh chứng kèm theo (nếu có)</label>
+          <div class="dsar-upload">
+            <input id="dsar-file" type="file">
+            <span>⬆︎ Tải lên tệp tin</span>
+          </div>
+        </div>
+
+        <div class="dsar-field dsar-consent">
+          <label>
+            <input id="dsar-ack" type="checkbox" required>
+            Tôi đồng ý rằng nội dung nêu trên đúng sự thật và tôi chịu trách nhiệm trước pháp luật về tính chính xác của thông tin cung cấp.
+          </label>
+        </div>
+
+        <p class="dsar-note">(*) bắt buộc</p>
+
+        <div class="dsar-actions">
+          <button id="create-request" class="dsar-submit" type="button">Gửi yêu cầu</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card status-card">
+      <div class="section-head">
+        <h2>Kết quả xử lý</h2>
+        <span id="request-pill" class="pill pill-waiting">Sẵn sàng</span>
+      </div>
+      <pre id="request-output" class="debug-log">Waiting for action...</pre>
+    </section>
+
+    <div class="visually-hidden">
+      <button id="list-requests" type="button">List Requests</button>
+      <button id="update-request" type="button">Update Request</button>
+      <input id="organization-user-id" type="text" value="">
+      <select id="user-right-id">
+        <option value="cpra_access_my_data">cpra_access_my_data</option>
+      </select>
+      <select id="request-status">
+        <option value="verified">verified</option>
+      </select>
+      <input id="user-country" type="text" value="">
+      <input id="source-country" type="text" value="">
+      <textarea id="user-json"></textarea>
+      <input id="request-id" type="text" value="">
+      <select id="update-status">
+        <option value="work_in_progress">work_in_progress</option>
+      </select>
+      <input id="download-link" type="url" value="">
+    </div>
+  </main>
+
+  <script src="./privacy-requests-app.js"></script>
+</body>
+
+</html>

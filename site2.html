@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Didomi Subdomain Test Site</title>
+  <meta name="description" content="Local subdomain-style page for testing Didomi consent sharing on localhost.">
+
+  <!-- CMP: notice/banner config for the simulated subdomain -->
+  <script>
+    window.didomiConfig = {
+      preferences: {
+        categories: [
+          {
+            id: "analytics-cookies",
+            type: "category",
+            name: { vi: "Cookie phan tich" },
+            description: { vi: "Cookie nay giup do luong va phan tich de cai thien he thong" },
+            children: [
+              { type: "purpose", purposeId: "cookies" },
+              { type: "purpose", purposeId: "analytics_tracking" },
+              { type: "purpose", purposeId: "market_research" },
+              { type: "purpose", purposeId: "measure_content_performance" },
+              { type: "purpose", purposeId: "measure_ad_performance" },
+              { type: "purpose", purposeId: "improve_products" }
+            ]
+          },
+          {
+            id: "personalization",
+            type: "category",
+            name: { vi: "Ca nhan hoa" },
+            description: { vi: "Ghi nho lua chon de toi uu trai nghiem" },
+            children: [
+              { type: "purpose", purposeId: "create_content_profile" },
+              { type: "purpose", purposeId: "select_personalized_content" },
+              { type: "purpose", purposeId: "functional" },
+              { type: "purpose", purposeId: "social" }
+            ]
+          },
+          {
+            id: "ads-marketing",
+            type: "category",
+            name: { vi: "Quang cao" },
+            description: { vi: "Theo doi hanh vi de cung cap noi dung tiep thi phu hop" },
+            children: [
+              { type: "purpose", purposeId: "create_ads_profile" },
+              { type: "purpose", purposeId: "select_basic_ads" },
+              { type: "purpose", purposeId: "select_personalized_ads" },
+              { type: "purpose", purposeId: "marketing" },
+              { type: "purpose", purposeId: "advertising" },
+              { type: "purpose", purposeId: "target_ads" }
+            ]
+          }
+        ]
+      }
+    };
+  </script>
+
+  <!-- CMP: Didomi notice loader for the simulated subdomain -->
+  <script
+    type="text/javascript">(function () { (function (e, i, o) { var n = document.createElement("link"); n.rel = "preconnect"; n.as = "script"; var t = document.createElement("link"); t.rel = "dns-prefetch"; t.as = "script"; var r = document.createElement("script"); r.id = "spcloader"; r.type = "text/javascript"; r["async"] = true; r.charset = "utf-8"; window.didomiConfig = window.didomiConfig || {}; window.didomiConfig.sdkPath = window.didomiConfig.sdkPath || o || "https://sdk.privacy-center.org/"; const d = window.didomiConfig.sdkPath; var a = d + e + "/loader.js?target_type=notice&target=" + i; if (window.didomiConfig && window.didomiConfig.user) { var c = window.didomiConfig.user; var s = c.country; var f = c.region; if (s) { a = a + "&country=" + s; if (f) { a = a + "&region=" + f } } } n.href = d; t.href = d; r.src = a; var m = document.getElementsByTagName("script")[0]; m.parentNode.insertBefore(n, m); m.parentNode.insertBefore(t, m); m.parentNode.insertBefore(r, m) })("d98a141c-7f5c-4bee-89f6-cbab52a99dea", "kHwBLxAd") })();</script>
+
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./didomi-layer1.css">
+  <link rel="stylesheet" href="./didomi-layer2.css">
+  <link rel="stylesheet" href="./didomi-layer3.css">
+</head>
+
+<body>
+  <div class="bg-shape bg-shape-one"></div>
+  <div class="bg-shape bg-shape-two"></div>
+
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Didomi Sandbox</p>
+      <h1>Simulated subdomain test page.</h1>
+      <p class="lede">
+        Open this page from <code>http://site2.localhost:3000</code> to compare consent behavior with the base site on
+        <code>http://localhost:3000</code>.
+      </p>
+
+      <div class="cta-row">
+        <button id="open-preferences" class="primary" type="button">Open consent preferences</button>
+        <button id="open-pmp-page" class="secondary" type="button">Open PMP page</button>
+        <button id="refresh-status" class="secondary" type="button">Refresh SDK status</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>How to verify</h2>
+        <ol>
+          <li>Choose consent on <code>localhost</code>.</li>
+          <li>Open this page on <code>site2.localhost</code>.</li>
+          <li>Check whether the banner reappears and whether the consent state matches.</li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <h2>Scope</h2>
+        <p class="lede">
+          This page is only a local simulation. Browser behavior on <code>.localhost</code> may not perfectly match a
+          real production base domain.
+        </p>
+      </article>
+    </section>
+
+    <section class="card status-card">
+      <div class="section-head">
+        <h2>SDK status</h2>
+        <span id="sdk-pill" class="pill pill-waiting">Checking...</span>
+      </div>
+
+      <dl class="status-grid">
+        <div>
+          <dt>Didomi object</dt>
+          <dd id="didomi-object">Checking...</dd>
+        </div>
+        <div>
+          <dt>Config found</dt>
+          <dd id="didomi-config">Checking...</dd>
+        </div>
+        <div>
+          <dt>Remote config</dt>
+          <dd id="didomi-remote-config">Checking...</dd>
+        </div>
+        <div>
+          <dt>Consent string</dt>
+          <dd id="consent-string">Checking...</dd>
+        </div>
+      </dl>
+
+      <pre id="debug-log" class="debug-log">Waiting for page load...</pre>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+
+</html>

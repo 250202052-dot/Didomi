@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Didomi CMP + PMP Demo</title>
+  <meta name="description" content="Generic CMP entry page with Didomi notice and PMP login flow.">
+
+    <script>
+      window.didomiConfig = {
+        user: {
+          organizationUserId: "19d8c550-ac24-60c4-bccd-ace9dab75cdf"
+        }
+      };
+    </script>
+    <script type = "text/javascript"> (function() {
+        (function(e, i, o) {
+            var n = document.createElement("link");
+            n.rel = "preconnect";
+            n.as = "script";
+            var t = document.createElement("link");
+            t.rel = "dns-prefetch";
+            t.as = "script";
+            var r = document.createElement("script");
+            r.id = "spcloader";
+            r.type = "text/javascript";
+            r["async"] = true;
+            r.charset = "utf-8";
+            window.didomiConfig = window.didomiConfig || {};
+            window.didomiConfig.sdkPath = window.didomiConfig.sdkPath || o || "https://sdk.privacy-center.org/";
+            const d = window.didomiConfig.sdkPath;
+            var a = d + e + "/loader.js?target_type=notice&target=" + i;
+            if (window.didomiConfig && window.didomiConfig.user) {
+                var c = window.didomiConfig.user;
+                var s = c.country;
+                var f = c.region;
+                if (s) {
+                    a = a + "&country=" + s;
+                    if (f) {
+                        a = a + "&region=" + f
+                    }
+                }
+            }
+            n.href = d;
+            t.href = d;
+            r.src = a;
+            var m = document.getElementsByTagName("script")[0];
+            m.parentNode.insertBefore(n, m);
+            m.parentNode.insertBefore(t, m);
+            m.parentNode.insertBefore(r, m)
+        })("ce86013c-2286-4e25-b758-e2b8e2a731da", "UGZ2J98C")
+    })(); </script>
+    <!-- <script type="text/javascript">
+    (function loadDidomiNotice() {
+      const { apiKey, noticeId, sdkPath } = window.siteConfig.cmp;
+      const preconnect = document.createElement("link");
+      preconnect.rel = "preconnect";
+      preconnect.as = "script";
+      preconnect.href = sdkPath;
+
+      const dnsPrefetch = document.createElement("link");
+      dnsPrefetch.rel = "dns-prefetch";
+      dnsPrefetch.as = "script";
+      dnsPrefetch.href = sdkPath;
+
+      const script = document.createElement("script");
+      script.id = "spcloader";
+      script.type = "text/javascript";
+      script.async = true;
+      script.charset = "utf-8";
+      script.src = `${sdkPath}${apiKey}/loader.js?target_type=notice&target=${noticeId}`;
+
+      const firstScript = document.getElementsByTagName("script")[0];
+      firstScript.parentNode.insertBefore(preconnect, firstScript);
+      firstScript.parentNode.insertBefore(dnsPrefetch, firstScript);
+      firstScript.parentNode.insertBefore(script, firstScript);
+    })();
+  </script> -->
+
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TNGKNC94');</script>
+  <!-- End Google Tag Manager -->
+
+
+
+
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./didomi-layer2.css">
+</head>
+<body>
+  <div class="bg-shape bg-shape-one"></div>
+  <div class="bg-shape bg-shape-two"></div>
+
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Didomi Demo</p>
+      <h1>Consent banner và cổng vào PMP</h1>
+      <p class="lede">
+        Trang này hiển thị consent banner của CMP và cho phép người dùng đăng nhập
+        trước khi mở Privacy Preference Center.
+      </p>
+      <div class="cta-row">
+        <button id="open-preferences" class="primary" type="button">Mở consent preferences</button>
+        <button id="refresh-status" class="secondary" type="button">Làm mới trạng thái SDK</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Đăng nhập người dùng</h2>
+      <p class="lede">
+        Nhập email hoặc user ID duy nhất của người dùng. Giá trị này sẽ được dùng làm
+        <code>organization_user_id</code> khi mở PMP.
+      </p>
+
+      <div class="status-grid">
+        <div>
+          <dt>Email / User ID</dt>
+          <dd>
+            <input id="login-user-id" type="email" placeholder="your@email.com">
+            <a href="javascript:Didomi.preferences.show()">Consent choices</a>
+          </dd>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button id="login-user" class="primary" type="button">Đăng nhập</button>
+        <button id="open-pmp-page" class="secondary" type="button" hidden>Mở PMP form</button>
+        <span id="login-status" class="pill pill-waiting">Chưa đăng nhập</span>
+      </div>
+    </section>
+
+    <section class="card status-card">
+      <div class="section-head">
+        <h2>SDK status</h2>
+        <span id="sdk-pill" class="pill pill-waiting">Checking...</span>
+      </div>
+
+      <dl class="status-grid">
+        <div>
+          <dt>Didomi object</dt>
+          <dd id="didomi-object">Checking...</dd>
+        </div>
+        <div>
+          <dt>Config found</dt>
+          <dd id="didomi-config">Checking...</dd>
+        </div>
+        <div>
+          <dt>Remote config</dt>
+          <dd id="didomi-remote-config">Checking...</dd>
+        </div>
+        <div>
+          <dt>Consent API</dt>
+          <dd id="consent-string">Checking...</dd>
+        </div>
+      </dl>
+
+      <pre id="debug-log" class="debug-log">Waiting for page load...</pre>
+    </section>
+  </main>
+  <script>
+  window.didomiOnReady = window.didomiOnReady || [];
+  window.didomiOnReady.push(function (Didomi) {
+    console.log("Didomi SDK ready");
+
+    console.log("User status:", Didomi.getUserStatus());
+    console.log("Cookies purpose:", Didomi.getUserConsentStatusForPurpose("cookies"));
+    console.log("Marketing purpose:", Didomi.getUserConsentStatusForPurpose("marketing"));
+    console.log("Google vendor:", Didomi.getUserConsentStatusForVendor("google"));
+  });
+  </script>
+
+    <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TNGKNC94"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+﻿node_modules/
+.env
+*.log
+server_err.log
+server_out.log
+server_stderr.log
+server_stdout.log
+*.png
+*.docx
+*_dump.txt
+layer2_dom_probe.txt
+didomi_docx_verify_utf8.txt
+didomi_huong_dan_vi_utf8.txt

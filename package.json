@@ -1,0 +1,14 @@
+{
+  "name": "didomi-consent-test-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.1",
+    "express": "^4.21.2",
+    "node-fetch": "^3.3.2"
+  }
+}

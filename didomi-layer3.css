@@ -1,0 +1,38 @@
+/* Didomi Layer 3 overrides */
+/* Put vendor-level / third-layer consent UI CSS here. */
+
+/* Hide sub-consent / sub-purpose rows inside vendor detail */
+#didomi-host .didomi-consent-popup-vendor__purposes .label-click,
+#didomi-host .didomi-consent-popup-vendor__purposes .didomi-consent-popup-vendor__purpose,
+#didomi-host .didomi-consent-popup-vendor__purposes .didomi-consent-popup-data-processing__purpose,
+#didomi-host .didomi-consent-popup-vendor__purposes .didomi-consent-popup-data-processing__purpose-row,
+#didomi-host .didomi-consent-popup-vendor__purposes .didomi-consent-popup-data-processing__purpose-title {
+  display: none !important;
+}
+
+/* Keep vendor description line (privacy policy) visible */
+#didomi-host .didomi-consent-popup-vendor__description,
+#didomi-host .didomi-consent-popup-vendor__description.didomi-content,
+#didomi-host .didomi-vendors-disclaimer,
+#didomi-host .didomi-consent-popup-vendors__disclaimer,
+#didomi-host .didomi-consent-popup-vendor__disclaimer,
+#didomi-host .didomi-consent-popup-vendors-disclaimer,
+.didomi-vendors-disclaimer {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
+/* Inside vendor description, hide everything except the disclaimer */
+#didomi-host .didomi-consent-popup-vendor__description > * {
+  display: none !important;
+}
+#didomi-host .didomi-consent-popup-vendor__description > .didomi-vendors-disclaimer {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  max-height: none !important;
+}
